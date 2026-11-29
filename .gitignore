@@ -2,3 +2,4 @@ aod-offload
 libaodoffload.so.0
 tests/unit
 __pycache__/
+out/
