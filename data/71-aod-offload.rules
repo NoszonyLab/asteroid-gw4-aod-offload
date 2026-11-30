@@ -1,0 +1,3 @@
+# The low power display block, for the compositor. Bad data can make the kernel
+# panic, so nobody else's.
+KERNEL=="exynos_lpd", OWNER="ceres", GROUP="ceres", MODE="0600"
