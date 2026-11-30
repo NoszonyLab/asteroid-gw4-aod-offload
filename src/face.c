@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 // The face: its metadata, its images, and the arithmetic of the LPD firmware
 // for a preview. No hardware here.
-#include "aod_offload.h"
+#include "face.h"
 #include "glyphs.h"
 #include <errno.h>
 #include <string.h>

@@ -4,7 +4,6 @@
 
 #include <stddef.h>
 #include <stdint.h>
-#include "lpd.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -18,7 +17,7 @@ extern "C" {
  *
  * arm: call it while the block is not drawing, before the display goes to
  * DOZE_SUSPEND. From then on the kernel starts the block at every DOZE_SUSPEND.
- * 0, or a negative errno with nothing armed.
+ * 0, or a negative errno with nothing armed. Draws the library's own digits.
  *
  * running: 1 when the block has taken the panel over after DOZE_SUSPEND.
  *
@@ -36,26 +35,49 @@ void aod_offload_disarm(void);
 /* disarm whatever another process armed, and forget the crashes */
 int aod_offload_reset(void);
 
-/* The rest, without hardware */
+/*
+ * Pictures of watch faces, if aod_offload_api() is there and returns 2 or more.
+ *
+ * Both structures start with their size. Fields that this version does not know
+ * have to be zero. Nothing is kept after the call. Only for the process that arms.
+ */
+#define AOD_OFFLOAD_API 2
 
-struct aod_face {
-	int width, height;      /* of the panel */
-	int hour12;
-	int offset;             /* minutes to add to the kernel's local time */
-	int shift_x, shift_y;   /* of the clock from the centre, against burn-in */
-	uint32_t color;         /* 0xRRGGBB */
+enum { AOD_H10, AOD_H1, AOD_M10, AOD_M1, AOD_DIGITS };
+enum { AOD_HOURS_24, AOD_HOURS_12 };
+
+/* A digital clock: up to four digits, which are drawn from the same ten cells */
+struct aod_clock {
+	uint32_t size;
+	uint32_t digits;                /* bit 1 << AOD_H10 and so on: which there are */
+	int32_t x[AOD_DIGITS];
+	int32_t y[AOD_DIGITS];
+	uint32_t hours;
+	uint32_t leading_zero;          /* 0 or 1 */
+	uint32_t cell_width, cell_height;
+	uint32_t stride;                /* bytes from line to line of the cells */
+	const uint8_t *cells;           /* 0 to 9 side by side: B, G, R, A, not premultiplied */
 };
 
-#define AOD_MAX_SHIFT 10
+struct aod_picture {
+	uint32_t size;
+	uint32_t width, height;         /* have to be those of the panel */
+	uint32_t shift;                 /* pixels it may be moved in each direction, against burn-in */
+	uint32_t stride;                /* of the background */
+	uint32_t clock_count;           /* 1 or 2 */
+	const uint8_t *background;      /* B, G, R, A, not premultiplied, over black; NULL is black */
+	const struct aod_clock *clocks[2];
+};
 
-/* minutes between the time the kernel hands to the block and the local time */
-int aod_offset_minutes(long gmtoff, int kernel_minuteswest);
-/* both return a negative errno if the face does not fit */
-int aod_meta(const struct aod_face *face, struct lpd_composer *meta);
-int aod_draw(const struct aod_face *face, uint8_t *rmem, size_t size);
-/* what the block shows at that (kernel local) time: B, G, R, X */
-void aod_preview(const struct aod_face *face, const uint8_t *rmem, int hour, int minute, uint8_t *out);
-void aod_sensor(struct lpd_sensor *sensor);
+unsigned aod_offload_api(void);
+/*
+ * Whether arm_picture would take it: 0, -ENOTSUP for what the hardware cannot
+ * do, -EPERM for a picture that has crashed the watch or if everything is
+ * refused, -EINVAL and others. Does not touch the device.
+ */
+int aod_offload_check(const struct aod_picture *picture);
+/* As arm, with a picture. After a refusal, arm may be tried. */
+int aod_offload_arm_picture(const struct aod_picture *picture);
 
 #ifdef __cplusplus
 }

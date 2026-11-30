@@ -12,10 +12,12 @@ SRC_URI = "${AOD_OFFLOAD_SRC_URI}"
 SRCREV = "${AUTOREV}"
 PV = "1.0+git"
 
+AOD_SRC = "${S}/src/face.c ${S}/src/picture.c ${S}/src/check.c ${S}/src/offload.c"
+
 do_compile() {
     ${CC} ${CFLAGS} -std=gnu11 -Wall -Wextra ${LDFLAGS} -shared -fPIC -Wl,-soname,libaodoffload.so.0 \
-        -o libaodoffload.so.0 ${S}/src/face.c ${S}/src/offload.c
-    ${CC} ${CFLAGS} -std=gnu11 -Wall -Wextra ${LDFLAGS} -o aod-offload ${S}/src/main.c ${S}/src/face.c ${S}/src/offload.c
+        -o libaodoffload.so.0 ${AOD_SRC}
+    ${CC} ${CFLAGS} -std=gnu11 -Wall -Wextra ${LDFLAGS} -o aod-offload ${S}/src/main.c ${AOD_SRC}
 }
 
 do_install() {

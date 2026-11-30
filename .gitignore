@@ -1,5 +1,7 @@
 /aod-offload
 libaodoffload.so.0
 tests/unit
+tests/fuzz
+tests/fuzz-self
 __pycache__/
 out/

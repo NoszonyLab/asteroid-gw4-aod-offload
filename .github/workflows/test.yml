@@ -21,7 +21,7 @@ jobs:
       - name: Install dependencies
         run: |
           apt-get update
-          apt-get install -y --no-install-recommends gcc libc6-dev make
+          apt-get install -y --no-install-recommends gcc libc6-dev make python3
 
       - name: Test
         run: make check
@@ -30,3 +30,6 @@ jobs:
         run: |
           make clean
           make check SANITIZE="-fsanitize=address,undefined"
+
+      - name: Test without one limit at a time
+        run: make mutants
