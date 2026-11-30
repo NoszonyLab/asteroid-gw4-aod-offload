@@ -17,4 +17,5 @@ $CC $CFLAGS -fPIC $LDFLAGS -std=gnu11 -Wall -Wextra -shared -Wl,-soname,libaodof
     -o "$root/usr/lib/libaodoffload.so.0" "${src[@]}"
 sdk_cc -std=gnu11 -Wall -Wextra -o "$root/usr/bin/aod-offload" src/main.c "${src[@]}"
 install -Dm 644 -t "$root/usr/lib/udev/rules.d" data/71-aod-offload.rules
+sdk_text "$root" aod-offload COPYING third_party/outfit/OFL.txt
 sdk_ipk .github/packages/aod-offload "$root" "$version" "$out"
