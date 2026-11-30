@@ -12,7 +12,7 @@ sensor hub while the processor sleeps.
 
 - A Samsung Galaxy Watch 4 (SM-R870) with the vendor partition of One UI 6, which has the firmware of the
   display block.
-- A kernel from [gw4-kernel-4.19](https://github.com/NoszonyLab/gw4-kernel-4.19).
+- The kernel from [gw4-kernel-4.19](https://github.com/NoszonyLab/gw4-kernel-4.19), branch `r870-asteroid-bl2`.
 - AsteroidOS with a compositor that uses the library, see below.
 
 ## Install
