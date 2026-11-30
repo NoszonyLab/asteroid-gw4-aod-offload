@@ -1,0 +1,10 @@
+Package: aod-offload
+Version: @VERSION@
+Description: Hardware always-on display of the Galaxy Watch4
+Section: base
+Priority: optional
+Maintainer: NoszonyLab <https://github.com/NoszonyLab>
+License: GPL-2.0-only & OFL-1.1
+Architecture: fresh
+Homepage: https://github.com/NoszonyLab/asteroid-gw4-aod-offload
+Depends: libc6 (>= 2.42)
